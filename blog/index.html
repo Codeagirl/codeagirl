@@ -1,33 +1,18 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <title>Blog – Code a Girl</title>
-  <link rel="stylesheet" href="../../style.css">
-</head>
-<body>
-
-  <header>
-    <h1>Blog</h1>
-    <h2>Code - A - Girl</h2>
-    <p>Future Engineer | Creator | Problem Solver</p>
-     <nav>
-      <ul>
-        <a href="../home/">Home</a>
-        <a href="../projects/">Projects</a>
-      </ul>
-    </nav>
-  </header>
-
-
-  <section id="contact">
-    <h2>Contact</h2>
-    <p>Email me at <a href="mailto:violet@codeagirl.com">violet@codeagirl.com</a></p>
-  </section>
-
-  <footer>
-    <p>© 2025-2026 Code a Girl</p>
-  </footer>
-
-</body>
-</html>
+---
+layout: default
+title: Blog
+summary: Notes on my projects and learning.
+---
+<section class="page-intro">
+  <h1>{{ page.title }}</h1>
+  <p>{{ page.summary }}</p>
+</section>
+{% if site.posts.size > 0 %}
+  <ul class="post-list">
+    {% for post in site.posts %}
+      <li><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></li>
+    {% endfor %}
+  </ul>
+{% else %}
+  <p>No posts yet.</p>
+{% endif %}

@@ -1,0 +1,7 @@
+<nav class="project-navigation" aria-label="Project categories">
+  <a href="{{ '/projects/' | relative_url }}"{% if page.url == '/projects/' %} aria-current="page"{% endif %}>All projects</a>
+  <a href="{{ '/projects/star/' | relative_url }}"{% if page.featured_only %} aria-current="page"{% endif %}>Featured</a>
+  {% for category in site.data.project_categories %}
+    <a href="{{ category.url | relative_url }}"{% if page.project_category == category.name %} aria-current="page"{% endif %}>{{ category.name | escape }}</a>
+  {% endfor %}
+</nav>

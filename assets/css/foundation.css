@@ -1,0 +1,61 @@
+/* Temporary foundation styles. The full editorial design comes next. */
+:root {
+  color-scheme: light;
+  --paper: #f7f2e7;
+  --surface: #fffdf7;
+  --forest: #253c30;
+  --ink: #263129;
+  --muted: #56604f;
+  --border: #cfc7b4;
+  --accent: #735722;
+  --measure: 70rem;
+}
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; font: 1rem/1.7 system-ui, sans-serif; color: var(--ink); background: var(--paper); }
+a { color: var(--forest); text-underline-offset: .2em; }
+a:hover { text-decoration-thickness: 2px; }
+a:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
+img { display: block; max-width: 100%; height: auto; }
+h1, h2, h3 { font-family: Georgia, serif; line-height: 1.2; color: var(--forest); }
+h1 { font-size: clamp(2.25rem, 5vw, 3.6rem); margin: .5rem 0 1rem; overflow-wrap: anywhere; }
+h2 { font-size: clamp(1.5rem, 3vw, 2rem); margin-top: 0; }
+h3 { font-size: 1.35rem; margin: 0 0 .6rem; overflow-wrap: anywhere; }
+p { margin: 0 0 1rem; }
+.container { width: min(var(--measure), calc(100% - 2rem)); margin-inline: auto; }
+.site-header, .site-footer { background: var(--forest); color: var(--surface); }
+.site-header a, .site-footer a { color: var(--surface); }
+.nav-wrap, .footer-wrap { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: .75rem 2rem; padding-block: 1rem; }
+.wordmark { font: 700 1.45rem Georgia, serif; text-decoration: none; }
+nav { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; }
+nav [aria-current="page"] { font-weight: 700; text-decoration-thickness: 2px; }
+main { padding-block: clamp(2rem, 6vw, 4rem); min-height: 70vh; }
+.page-intro { max-width: 46rem; margin-bottom: 2rem; }
+.page-intro > p:not(.category) { font-size: 1.125rem; }
+.category { font-size: .8rem; text-transform: uppercase; letter-spacing: .08em; font-weight: 700; color: var(--accent); margin-bottom: .5rem; }
+.action-link { display: inline-block; background: var(--forest); color: var(--surface); padding: .7rem 1rem; border-radius: .25rem; text-decoration: none; }
+.home-section { border-top: 1px solid var(--border); padding-top: 2rem; margin-top: 3rem; }
+.about { max-width: 48rem; }
+.project-navigation { padding: 0 0 1rem; border-bottom: 1px solid var(--border); margin-bottom: 2rem; }
+.project-navigation a { padding: .35rem .55rem; }
+.project-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(17rem, 100%), 1fr)); gap: 1.25rem; margin-bottom: 1.5rem; }
+.project-card { background: var(--surface); border: 1px solid var(--border); border-radius: .25rem; overflow: hidden; display: flex; flex-direction: column; }
+.card-image { width: 100%; aspect-ratio: 4/3; object-fit: cover; }
+.card-body { padding: 1.25rem; }
+.card-body p:last-child { margin-bottom: 0; }
+.project-detail { max-width: 52rem; margin: auto; }
+.breadcrumb { margin-bottom: 1.5rem; gap: .5rem; }
+.tag-list { display: flex; flex-wrap: wrap; gap: .5rem; padding: 0; list-style: none; }
+.tag-list li { border: 1px solid var(--border); padding: .15rem .6rem; border-radius: .25rem; font-size: .9rem; }
+.project-figure { margin: 0 0 2rem; }
+.project-figure img { width: auto; max-height: 34rem; object-fit: contain; }
+.project-text { max-width: 68ch; overflow-wrap: anywhere; }
+.project-text h2 { margin: 2rem 0 .6rem; }
+.project-text pre { max-width: 100%; overflow: auto; padding: 1rem; background: var(--surface); border: 1px solid var(--border); }
+.gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(14rem, 100%), 1fr)); gap: 1rem; }
+.gallery figure { margin: 0; }
+.gallery figcaption { font-size: .9rem; color: var(--muted); }
+.back-link { border-top: 1px solid var(--border); padding-top: 1.5rem; margin-top: 2rem; }
+.site-footer p { margin: 0; }
+.sr-only, .skip-link:not(:focus) { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.skip-link:focus { position: absolute; z-index: 2; top: .5rem; left: .5rem; padding: .5rem 1rem; background: var(--surface); }
+@media (max-width: 40rem) { .nav-wrap { align-items: flex-start; flex-direction: column; } }

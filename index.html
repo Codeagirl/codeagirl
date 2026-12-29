@@ -1,36 +1,23 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <title>Code-a-Girl</title>
-  <link rel="stylesheet" href="style.css">
-</head>
-<body>
-  <header>
-    <h1>Code - A - Girl</h1>
-    <p>Future Engineer | Creator | Problem Solver</p>
-    <nav>
-      <a href="/projects/">Projects</a>
-      <a href="/blog/">Blog</a>
-    </nav>
-  </header>
-
-  <section id="About Me">
-    <h2>About Me</h2>
-     <p>Hello. My name is Violet, and I am a high school student at a small public school. I grew up with a strong passion for engineering, technology, and creative problem-solving. I love to create meaningful solutions, or face challenge, whether that’s in coding, engineering, or digital design.</p>
-     <p>  </p>
-     <p>Beyond the world of technology and engineering, I enjoy snowboarding, playing Lorcanna and Dnd, and spending time outside with my dog. Though dnd I am able to boost my creativity while designing the next campain. When snowboarding I challenge myself to new tricks. These hobbies inspire how I approach challenges both academically and personally.</p>
-     <p>  </p>
-     <p>am driven by curiosity, a love of learning, and a desire to shape the future in technological innovation. My goal is to continue growing my skills and knowledge while building projects.</p>
+---
+layout: default
+title: Home
+---
+<section class="page-intro">
+  <p class="category">Future engineer · Creator · Problem solver</p>
+  <h1>Hi, I'm Violet.</h1>
+  <p>I'm a high school student with a passion for engineering, technology, and creative problem-solving. I love creating meaningful solutions and tackling challenges through coding, engineering, and design.</p>
+  <p><a class="action-link" href="{{ '/projects/' | relative_url }}">Explore my projects</a></p>
+</section>
+{% assign featured_projects = site.projects | where: "featured", true %}
+{% if featured_projects.size > 0 %}
+  <section class="home-section" aria-labelledby="featured-title">
+    <h2 id="featured-title">Featured projects</h2>
+    {% include project-grid.html projects=featured_projects %}
+    <p><a href="{{ '/projects/' | relative_url }}">See all projects →</a></p>
   </section>
-
-  <section id="contact">
-    <h2>Contact</h2>
-    <p>Email me at <a href="mailto:violet@codeagirl.com">violet@codeagirl.com</a></p>
-  </section>
-
-  <footer>
-    <p>© 2025 Code - A - Girl</p>
-  </footer>
-</body>
-</html>
+{% endif %}
+<section class="home-section about" aria-labelledby="about-title">
+  <h2 id="about-title">About me</h2>
+  <p>Beyond technology and engineering, I enjoy snowboarding, playing Lorcana and Dungeons &amp; Dragons, and spending time outside with my dog. D&amp;D helps me explore my creativity, and snowboarding challenges me to keep learning. These hobbies inspire how I approach problems, both academically and personally.</p>
+  <p>I'm driven by curiosity, a love of learning, and a desire to help shape the future through technology. My goal is to keep growing my skills and knowledge while building projects.</p>
+</section>

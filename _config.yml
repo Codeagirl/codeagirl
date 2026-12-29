@@ -1,0 +1,27 @@
+title: Code-a-Girl
+description: Violet's portfolio of engineering, coding, and creative problem-solving.
+url: https://www.codeagirl.com
+baseurl: ""
+markdown: kramdown
+
+# Every Markdown document in _projects becomes a project page.
+collections:
+  projects:
+    output: true
+    permalink: /projects/:name/
+
+defaults:
+  - scope:
+      path: ""
+      type: projects
+    values:
+      layout: project
+      featured: false
+
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - templates
+  - scripts
+  - vendor

@@ -1,0 +1,42 @@
+---
+layout: default
+---
+{% assign category = site.data.project_categories | where: "name", page.category | first %}
+<article class="project-detail">
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="{{ '/projects/' | relative_url }}">Projects</a>
+    {% if category %}<span aria-hidden="true"> / </span><a href="{{ category.url | relative_url }}">{{ category.name | escape }}</a>{% endif %}
+  </nav>
+  <header class="page-intro">
+    <p class="category">{{ page.category | escape }}</p>
+    <h1>{{ page.title | escape }}</h1>
+    <p>{{ page.summary | escape }}</p>
+    {% if page.tags and page.tags.size > 0 %}
+      <ul class="tag-list" aria-label="Skills and tools">
+        {% for tag in page.tags %}<li>{{ tag | escape }}</li>{% endfor %}
+      </ul>
+    {% endif %}
+  </header>
+  {% if page.image and page.image_alt %}
+    <figure class="project-figure">
+      <img src="{{ page.image | relative_url }}" alt="{{ page.image_alt | escape }}" decoding="async">
+    </figure>
+  {% endif %}
+  <div class="project-text">{{ content }}</div>
+  {% if page.gallery and page.gallery.size > 0 %}
+    <section aria-labelledby="gallery-heading">
+      <h2 id="gallery-heading">Project photographs</h2>
+      <div class="gallery">
+        {% for photo in page.gallery %}
+          {% if photo.src and photo.alt %}
+            <figure>
+              <img src="{{ photo.src | relative_url }}" alt="{{ photo.alt | escape }}" loading="lazy" decoding="async">
+              {% if photo.caption %}<figcaption>{{ photo.caption | escape }}</figcaption>{% endif %}
+            </figure>
+          {% endif %}
+        {% endfor %}
+      </div>
+    </section>
+  {% endif %}
+  <p class="back-link"><a href="{{ '/projects/' | relative_url }}">← All projects</a></p>
+</article>

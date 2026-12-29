@@ -1,0 +1,18 @@
+---
+layout: default
+---
+<section class="page-intro">
+  <h1>{{ page.title | escape }}</h1>
+  <p>{{ page.summary | escape }}</p>
+</section>
+{% include project-navigation.html %}
+{% assign projects = site.projects %}
+{% if page.featured_only %}
+  {% assign projects = projects | where: "featured", true %}
+{% elsif page.project_category %}
+  {% assign projects = projects | where: "category", page.project_category %}
+{% endif %}
+<section aria-labelledby="project-list-heading">
+  <h2 id="project-list-heading" class="sr-only">{{ page.title | escape }} list</h2>
+  {% include project-grid.html projects=projects %}
+</section>

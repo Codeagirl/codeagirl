@@ -1,0 +1,11 @@
+{% assign card_project = include.project %}
+<article class="project-card">
+  {% if card_project.image and card_project.image_alt %}
+    <img class="card-image" src="{{ card_project.image | relative_url }}" alt="{{ card_project.image_alt | escape }}" loading="lazy" decoding="async">
+  {% endif %}
+  <div class="card-body">
+    <p class="category">{{ card_project.category | escape }}</p>
+    <h3><a href="{{ card_project.url | relative_url }}">{{ card_project.title | escape }}</a></h3>
+    <p>{{ card_project.summary | escape }}</p>
+  </div>
+</article>
