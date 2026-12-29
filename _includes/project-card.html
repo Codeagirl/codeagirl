@@ -1,11 +1,19 @@
 {% assign card_project = include.project %}
-<article class="project-card">
+<article class="project-card{% unless card_project.image and card_project.image_alt %} project-card--text{% endunless %}">
   {% if card_project.image and card_project.image_alt %}
-    <img class="card-image" src="{{ card_project.image | relative_url }}" alt="{{ card_project.image_alt | escape }}" loading="lazy" decoding="async">
+    <div class="card-media">
+      <img class="card-image" src="{{ card_project.image | relative_url }}" alt="{{ card_project.image_alt | escape }}" loading="lazy" decoding="async">
+    </div>
   {% endif %}
   <div class="card-body">
     <p class="category">{{ card_project.category | escape }}</p>
     <h3><a href="{{ card_project.url | relative_url }}">{{ card_project.title | escape }}</a></h3>
-    <p>{{ card_project.summary | escape }}</p>
+    <p class="card-summary">{{ card_project.summary | escape }}</p>
+    {% if card_project.tags and card_project.tags.size > 0 %}
+      <ul class="card-tags" aria-label="Skills and tools">
+        {% for tag in card_project.tags %}<li>{{ tag | escape }}</li>{% endfor %}
+      </ul>
+    {% endif %}
+    <span class="card-arrow" aria-hidden="true">↗</span>
   </div>
 </article>

@@ -1,6 +1,14 @@
 <footer class="site-footer">
   <div class="container footer-wrap">
-    <p>© {{ site.time | date: '%Y' }} {{ site.title | escape }}</p>
-    <a href="mailto:violet@codeagirl.com">Contact</a>
+    <div>
+      <a class="footer-title" href="{{ '/' | relative_url }}">{{ site.title | escape }}</a>
+      <p>Engineering, creativity, and curiosity.</p>
+    </div>
+    <div class="footer-links">
+      <a href="{{ '/projects/' | relative_url }}">Projects</a>
+      <a href="{{ '/blog/' | relative_url }}">Blog</a>
+      <a href="mailto:violet@codeagirl.com">Contact</a>
+    </div>
+    <p class="copyright">© {{ site.time | date: '%Y' }} {{ site.title | escape }}</p>
   </div>
 </footer>
